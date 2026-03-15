@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Trasferte PRO</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Trasferte PRO</h1>
+</header>
+
+<section class="dashboard">
+<div class="card"><span id="oreMese">0</span><label>Ore mese</label></div>
+<div class="card"><span id="straMese">0</span><label>Straordinari</label></div>
+<div class="card"><span id="kmMese">0</span><label>Km</label></div>
+<div class="card"><span id="euroMese">0€</span><label>Indennità</label></div>
+</section>
+
+<section id="calendar"></section>
+
+<div id="modal" class="modal hidden">
+
+<div class="modal-box">
+
+<h2 id="dataTitolo"></h2>
+
+<label>Cliente</label>
+<input id="cliente">
+
+<label>Motivo</label>
+<input id="motivo">
+
+<h3>Orari lavoro</h3>
+
+<div class="grid4">
+<button onclick="timbratura('start')">Inizio</button>
+<button onclick="timbratura('pause')">Pausa</button>
+<button onclick="timbratura('resume')">Fine pausa</button>
+<button onclick="timbratura('end')">Fine</button>
+</div>
+
+<div id="times"></div>
+
+<h3>Indennità</h3>
+
+<div class="grid2">
+<label><input type="checkbox" id="t1"> entro 200km</label>
+<label><input type="checkbox" id="t2"> oltre 200km</label>
+<label><input type="checkbox" id="t3"> prima 07</label>
+<label><input type="checkbox" id="t4"> pernottamento</label>
+<label><input type="checkbox" id="t5"> dopo 20</label>
+</div>
+
+<label>Km</label>
+<input id="km" type="number">
+
+<div class="actions">
+<button onclick="salva()">Salva</button>
+<button onclick="chiudi()">Chiudi</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+
+<button onclick="exportExcel()">Esporta Excel</button>
+
+</footer>
+
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
